@@ -71,6 +71,17 @@ local config = {
 			mods = "CTRL",
 			action = wezterm.action.OpenLinkAtMouseCursor,
 		},
+		-- Ctrl+Cmd+drag moves the window like in other apps (WezTerm handles the mouse itself, so the macOS gesture never fires)
+		{
+			event = { Down = { streak = 1, button = "Left" } },
+			mods = "CTRL|SUPER",
+			action = wezterm.action.Nop,
+		},
+		{
+			event = { Drag = { streak = 1, button = "Left" } },
+			mods = "CTRL|SUPER",
+			action = wezterm.action.StartWindowDrag,
+		},
 	},
 
 	-- ── keys ───────────────────────────────────────────────────────────────

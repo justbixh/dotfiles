@@ -38,8 +38,11 @@ defaults write com.apple.dock autohide-delay -float 0
 # make the sliding animation faster (default = 1.0)
 defaults write com.apple.dock autohide-time-modifier -float 0.4
 
+# Ctrl+Cmd+drag anywhere in a window to move it (hidden, no toggle in System Settings; undo: defaults delete -g NSWindowShouldDragOnGesture)
+defaults write -g NSWindowShouldDragOnGesture -bool true
+
 # --- Apply Changes ---
 killall Dock
 killall Finder
 
-echo "Done. Some settings (key repeat) require logout/restart to fully apply."
+echo "Done. Some settings (key repeat, window drag) require logout/restart to fully apply."
