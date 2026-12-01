@@ -32,6 +32,7 @@ cask "arc"
 brew "starship"
 brew "stow"
 brew "git"
+brew "gh"
 brew "eza"
 brew "fzf" # fzf-git requires manual install
 brew "tmux"
