@@ -45,7 +45,7 @@ if [ -n "$root" ]; then
   fi
   [ "$staged" -gt 0 ] && out="$out $(printf '\033[1;32m\xef\x81\xa7 %s\033[0m' "$staged")"
   [ "$modified" -gt 0 ] && out="$out $(printf '\033[1;33m\xef\x81\xa9 %s\033[0m' "$modified")"
-  [ "$untracked" -gt 0 ] && out="$out $(printf '\033[1;37m\xef\x85\x81 %s\033[0m' "$untracked")"
+  [ "$untracked" -gt 0 ] && out="$out $(printf '\033[1;37m\xf3\xb1\xa5\xb8 %s\033[0m' "$untracked")"
   [ "$deleted" -gt 0 ] && out="$out $(printf '\033[1;31m\xef\x87\xb8 %s\033[0m' "$deleted")"
   [ "$conflicted" -gt 0 ] && out="$out $(printf '\033[1;31m\xef\x81\xb1 %s\033[0m' "$conflicted")"
   [ "$stashed" -gt 0 ] && out="$out $(printf '\033[1;33m\xef\x86\x87 %s\033[0m' "$stashed")"
