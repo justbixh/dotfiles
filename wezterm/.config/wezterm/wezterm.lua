@@ -42,7 +42,7 @@ local config = {
 	font = wezterm.font("Liga SFMono Nerd Font", { weight = "Regular" }),
 	harfbuzz_features = { "calt=0", "clig=0", "liga=0" }, -- no ligatures
 
-	font_size = 14.0,
+	font_size = 18,
 	send_composed_key_when_left_alt_is_pressed = false, -- option works like alt
 	enable_tab_bar = false,
 	default_cursor_style = "BlinkingBar",
