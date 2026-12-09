@@ -75,6 +75,13 @@ t.enter(0.2)
 t.wait_quiet(0.6)
 time.sleep(2.6)
 
+# zoom the preview pane so the README gets the full window
+t.key(PREFIX, "Ctrl+B+z|zoom the pane to full window", hold=2.2)
+time.sleep(0.15)
+t.send("z")
+t.wait_quiet(0.5)
+time.sleep(1.0)
+
 # glow's own picker: find a markdown file in the repo, open it
 t.mark("|glow on a folder: find a markdown file, open it", hold=3.0)
 t.type("glow ~/dotfiles")
