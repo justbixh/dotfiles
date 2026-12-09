@@ -143,20 +143,21 @@ chsh -s "$(which zsh)"
 
 ## Claude Code status line
 
-`claude/.claude/statusline-command.sh` mirrors the starship prompt and adds session info:
+`claude/.claude/statusline-two-line.sh` mirrors the starship prompt and adds session info; `statusline-compact.sh` is the same on one line. Point `statusLine.command` in `~/.claude/settings.json` at either:
 
 ```
-bishnu dotfiles on  main  4  1 | Opus 5.5 | ctx 10% | 5h 6% · 7d 1% | cache till 21:17
+dotfiles  main  4  1
+Opus 5.5 · ctx 84k · 5h 6% · 7d 1% · cache 21:17
   ⏵⏵ auto mode on (shift+tab to cycle)
 ```
 
 |Segment|Shows|
 |---|---|
-|`bishnu dotfiles on main ...`|user, directory, git branch and status (same glyphs as starship)|
+|`dotfiles main ...`|directory, git branch and status (same glyphs as starship)|
 |`Opus 5.5`|current model|
-|`ctx 10%`|context window used|
+|`ctx 84k`|tokens in the context window|
 |`5h 6% · 7d 1%`|plan usage for the 5-hour and weekly limits|
-|`cache till 21:17`|prompt cache is warm until then; `cache cold` once it expires|
+|`cache 21:17`|prompt cache is warm until then; `cache cold` once it expires|
 
 The second line is Claude Code's own mode indicator. The script is wired up via `statusLine` in the untracked `~/.claude/settings.json`.
 
@@ -167,7 +168,8 @@ The second line is Claude Code's own mode indicator. The script is wired up via 
 dotfiles/
 ├── claude
 │   └── .claude
-│       └── statusline-command.sh
+│       ├── statusline-compact.sh
+│       └── statusline-two-line.sh
 ├── fzf
 │   └── .config/fzf
 │       ├── bin
@@ -229,7 +231,8 @@ dotfiles/
 $HOME/
   .zshrc
   .local.zshrc  # .gitignore'd
-  .claude/statusline-command.sh
+  .claude/statusline-two-line.sh
+  .claude/statusline-compact.sh
   .config/
     git/config
     herdr/config.toml
