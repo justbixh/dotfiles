@@ -21,12 +21,15 @@ Animated WebP recordings of the real WezTerm window, embedded in `README.md` (he
 
 The recorder lives in `more/demo/` (see its README for commands and requirements). In short:
 
+- **Raw recordings** (full-quality video, key timing, frames) live in `more/demo/raw/`, which is gitignored. Any clip can be re-encoded from there without re-recording; keep them.
 - **Real WezTerm, screen-captured.** `rec.py` starts WezTerm with `more/demo/demo-wezterm.lua` (the real `wezterm.lua`, only the startup size changed to 1166×800 pt, the size Bishnu uses), types with `wezterm cli send-text`, and records the window with ffmpeg (`avfoundation`, screen index 2 = the main 5K display, 2× scale). Needs Screen Recording permission for the app running the script (Orca).
 - **Sandbox, never the real setup.** Every take rebuilds `/private/tmp/dotfiles-demo`: a clone of this repo's `main` stowed into a fake `$HOME`, with its own tmux server (`TMUX_TMPDIR`), atuin/zoxide data (`XDG_DATA_HOME`), nvim state, and copies of `.gitconfig.local`, lazygit state and btop config. `/private/tmp` (not `/tmp`) so tools abbreviate paths to `~`. The hero alone clones from GitHub, so it only shows what is pushed.
-- **Encoding.** ffmpeg frames at 20 fps, 1800 px wide, `img2webp` lossy q 90 (q 78 for the Neovim clip, q 80 for fzf, to stay near 4 MB). Clips with key presses get a 120 px band under the window (terminal background colour) with key badges rendered by headless Chrome; a badge ends when the next starts.
+- **Encoding.** ffmpeg frames at 20 fps, 1800 px wide, `img2webp` lossy q 90 (q 78 for the Neovim clip, q 80 for fzf) with `-exact`, `-sharp_yuv` and a keyframe every 40 frames. Without `-exact`, lossy animated WebP alters the pixels it treats as unchanged and leaves smears on later frames (very visible in Lazy's scrolling update log). Clips with key presses get a 120 px band under the window (terminal background colour) with key badges rendered by headless Chrome; a badge ends when the next starts.
 - **Speed.** Real speed everywhere. Only waiting is sped up, via `t.fast(n)` (Lazy update 3x, Claude working 4x), and a badge says so.
 
 ## Decisions already made (keep them)
+
+- Clarity: the window is already captured at full retina resolution and GitHub shrinks clips to its ~880 px column, so a bigger window adds nothing. Bigger fonts were rejected: panes get too cramped. Clarity work goes into the encoder settings instead.
 
 - Real, photo-realistic recordings, not hand-drawn SVG. The old `assets/demo.svg` mock is unused.
 - Hero: the config's own window size at real speed was the first approved take; all clips were later re-recorded at 1166×800 pt. Do not speed up the hero.
@@ -51,4 +54,4 @@ The recorder lives in `more/demo/` (see its README for commands and requirements
 1. Edit `more/demo/clipN_*.py` (keys via `t.type`, `t.key(seq, "Keys|description")`, `t.send`).
 2. Rehearse: `DRY=1 python3 clipN_*.py` (prints the final screen, no recording).
 3. Record and encode: `python3 clipN_*.py && python3 -c "import rec; rec.encode('demo-…')"`.
-4. Check stills from `more/demo/demo-…-frames/` before replacing anything, then update this file and the README alt text if the content changed.
+4. Check stills from `more/demo/raw/demo-…-frames/` before replacing anything, then update this file and the README alt text if the content changed.

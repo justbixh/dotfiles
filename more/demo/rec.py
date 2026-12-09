@@ -11,6 +11,7 @@ import atexit, json, os, random, re, shutil, subprocess, sys, time
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parent
+RAW = KIT / "raw"                             # recordings, timing and frames; gitignored
 REPO = KIT.parents[1]                         # more/demo -> repo root
 REAL_HOME = Path.home()
 SANDBOX = Path("/private/tmp/dotfiles-demo")  # throwaway, never the real checkout; no /tmp symlink so tools show ~
@@ -98,7 +99,8 @@ def seed_history(cmds, dirs=()):
 class Take:
     def __init__(self, name, home_setup=None, cwd=None):
         self.name = name
-        self.raw = KIT / f"{name}.raw.mp4"
+        RAW.mkdir(exist_ok=True)
+        self.raw = RAW / f"{name}.raw.mp4"
         self.marks = []                        # (t, hold, label) for the key overlay
         self.fast_ranges = []                  # (start, end) played at 2x
         if SANDBOX.exists():
@@ -153,7 +155,7 @@ class Take:
             self.t0 = time.time()
             return
         w, h, x, y = self.crop
-        prog = KIT / f"{self.name}.progress"
+        prog = RAW / f"{self.name}.progress"
         prog.write_text("")
         self.ff = subprocess.Popen(
             ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-progress", str(prog), "-stats_period", "0.1",
@@ -200,7 +202,7 @@ class Take:
             self.ff.communicate(b"q")
         if close:
             subprocess.run(["wezterm", "cli", "kill-pane", "--pane-id", self.pane], capture_output=True)
-        json.dump({"marks": self.marks, "fast": self.fast_ranges}, open(KIT / f"{self.name}.marks.json", "w"))
+        json.dump({"marks": self.marks, "fast": self.fast_ranges}, open(RAW / f"{self.name}.marks.json", "w"))
         print(f"raw: {self.raw}")
 
     # ── input ──────────────────────────────────────────────────────────
@@ -267,10 +269,10 @@ def render_badge(label, out):
        f"--window-size={OUT_W},{BAND}", f"--screenshot={out}", f"file://{html}")
 
 
-def encode(name, q=90):
+def encode(name, q=90, out=None, kmax=40):
     """raw mp4 -> frames (+ key badges) -> animated webp in assets/, fast ranges at 2x."""
-    raw, frames = KIT / f"{name}.raw.mp4", KIT / f"{name}-frames"
-    meta = json.load(open(KIT / f"{name}.marks.json"))
+    raw, frames = RAW / f"{name}.raw.mp4", RAW / f"{name}-frames"
+    meta = json.load(open(RAW / f"{name}.marks.json"))
     if frames.exists():
         shutil.rmtree(frames)
     frames.mkdir()
@@ -294,8 +296,11 @@ def encode(name, q=90):
     def factor(i):
         return next((r[2] if len(r) > 2 else 2 for r in meta["fast"] if r[0] <= i / FPS < r[1]), 1)
     keep = [f for i, f in enumerate(files) if i % factor(i) == 0]
-    out = REPO / "assets" / f"{name}.webp"
-    sh("img2webp", "-loop", "0", "-lossy", "-q", str(q), "-m", "6", "-mixed", "-d", str(int(1000 / FPS)),
-       *map(str, keep), "-o", str(out))
+    out = out or REPO / "assets" / f"{name}.webp"
+    # -exact: lossy frames otherwise alter the "unchanged" pixels and leave smears on later frames;
+    # keyframes every kmax frames wipe any drift that remains
+    keys = ["-kmin", str(max(1, kmax // 2)), "-kmax", str(kmax)] if kmax else []
+    sh("img2webp", "-loop", "0", *keys, "-sharp_yuv", "-lossy", "-exact", "-q", str(q), "-m", "6", "-mixed",
+       "-d", str(int(1000 / FPS)), *map(str, keep), "-o", str(out))
     print(f"{out} {out.stat().st_size / 1e6:.2f} MB, {len(keep)} frames")
     return out

@@ -1,7 +1,4 @@
-# recordings and their working files (the encoded clips go to assets/)
-*.raw.mp4
-*-frames/
-*.marks.json
-*.progress
+# recordings, timing and frames (the encoded clips go to assets/)
+raw/
 winbounds
 __pycache__/
