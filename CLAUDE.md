@@ -8,7 +8,7 @@ A personal dotfiles repo managed with GNU Stow, used on macOS and WSL (the Ubunt
 
 ## Layout and stow model
 
-- Every top-level directory (`zsh`, `tmux`, `nvim`, `wezterm`, `yazi`, `starship`, `fzf`, `git`, `claude`) is an independent Stow package whose internal tree mirrors `$HOME`. E.g. `tmux/.config/tmux/tmux.conf` becomes `~/.config/tmux/tmux.conf`. New config files must be placed at the mirrored path inside the right package.
+- Every top-level directory (`zsh`, `tmux`, `nvim`, `wezterm`, `yazi`, `starship`, `fzf`, `git`, `claude`, `herdr`) is an independent Stow package whose internal tree mirrors `$HOME`. E.g. `tmux/.config/tmux/tmux.conf` becomes `~/.config/tmux/tmux.conf`. New config files must be placed at the mirrored path inside the right package.
 - `.stowrc` sets `--target=~` and ignores `more/` and `readme.md` (lowercase on purpose: `README.md` would also stop the package READMEs from being stowed). `macos/` is not a stow package (it holds `Brewfile` and `macos-defaults.sh`) and is not in the documented stow list.
 - Because files are symlinked, editing the repo file edits the live config.
 - Machine-specific settings go in untracked files (e.g. `~/.local.zshrc`). Plugin checkouts are gitignored: `zsh/.config/zsh/plugins/` and `tmux/.config/tmux/plugins/`.
@@ -17,7 +17,7 @@ A personal dotfiles repo managed with GNU Stow, used on macOS and WSL (the Ubunt
 
 ```bash
 cd ~/dotfiles && stow <pkg>                      # link one package
-stow --restow fzf nvim starship tmux yazi wezterm git zsh claude   # relink all (idempotent)
+stow --restow fzf nvim starship tmux yazi wezterm git zsh claude herdr   # relink all (idempotent)
 stow --simulate <pkg>                            # dry run
 stow --delete <pkg>                              # unlink
 bash more/check.sh                               # report which required tools are installed

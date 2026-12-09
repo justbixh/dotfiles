@@ -1,0 +1,42 @@
+onboarding = false
+
+[ui]
+status_indicators = "dots"
+
+[ui.toast]
+delivery = "herdr"
+
+[ui.sound]
+enabled = false
+
+# ── keys: same as tmux.conf ─────────────────────────────────────────────────
+[keys]
+prefix = "ctrl+b"
+detach = "prefix+d"
+# Ctrl+h/j/k/l moves between panes (no prefix needed)
+focus_pane_left = ["prefix+h", "ctrl+h"]
+focus_pane_down = ["prefix+j", "ctrl+j"]
+focus_pane_up = ["prefix+k", "ctrl+k"]
+focus_pane_right = ["prefix+l", "ctrl+l"]
+# Alt-<n> jumps directly to tab n (no prefix needed)
+switch_tab = ["prefix+1..9", "alt+1..9"]
+# prefix + s is the session switcher, prefix + g is lazygit
+goto = "prefix+s"
+settings = "prefix+shift+s"
+
+# ── popups ──────────────────────────────────────────────────────────────────
+[[keys.command]]
+key = "prefix+g"
+type = "popup"
+command = "lazygit"
+description = "run lazygit"
+width = "80%"
+height = "80%"
+
+[[keys.command]]
+key = "prefix+backtick"
+type = "popup"
+command = "exec \"${SHELL:-sh}\""
+description = "open scratch terminal"
+width = "70%"
+height = "60%"

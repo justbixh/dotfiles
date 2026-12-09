@@ -110,10 +110,10 @@ On Windows (WezTerm + WSL), install it on Windows itself: download `Meslo.zip` f
 cd ~/dotfiles && stow zsh
 
 # stow all
-cd ~/dotfiles && stow fzf nvim starship tmux yazi wezterm git zsh claude
+cd ~/dotfiles && stow fzf nvim starship tmux yazi wezterm git zsh claude herdr
 
 # restow (re-links everything, safe to re-run)
-cd ~/dotfiles && stow --restow fzf nvim starship tmux yazi wezterm git zsh claude
+cd ~/dotfiles && stow --restow fzf nvim starship tmux yazi wezterm git zsh claude herdr
 
 # unstow (removes symlinks)
 cd ~/dotfiles && stow --delete zsh
@@ -177,6 +177,10 @@ dotfiles/
 │   └── .config
 │       └── git
 │           └── config
+├── herdr
+│   └── .config
+│       └── herdr
+│           └── config.toml
 ├── macos
 │   ├── Brewfile
 │   └── macos-defaults.sh
@@ -228,6 +232,7 @@ $HOME/
   .claude/statusline-command.sh
   .config/
     git/config
+    herdr/config.toml
     nvim/
     fzf/fzf.zsh
     starship/starship.toml
