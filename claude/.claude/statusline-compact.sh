@@ -35,7 +35,7 @@ if [ -n "$root" ]; then
   # Nerd Font glyphs as UTF-8 byte escapes (macOS bash 3.2 printf has no \u); same as starship.toml
   out="$out $(printf '\033[1;35m\xee\x82\xa0 %s\033[0m' "$branch")"
   if [ "$ahead" -gt 0 ] && [ "$behind" -gt 0 ]; then
-    out="$out $(printf '\033[1;36m\xef\x81\xa2%s \xef\x81\xa3%s\033[0m' "$ahead" "$behind")"
+    out="$out $(printf '\033[1;36m\xef\x81\xa2 %s \xef\x81\xa3 %s\033[0m' "$ahead" "$behind")"
   elif [ "$ahead" -gt 0 ]; then
     out="$out $(printf '\033[1;36m\xef\x81\xa2 %s\033[0m' "$ahead")"
   elif [ "$behind" -gt 0 ]; then
