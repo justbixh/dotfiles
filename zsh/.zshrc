@@ -154,6 +154,7 @@ alias gprs='git pull --rebase --autostash'
 alias grc='git rebase --continue'
 alias gra='git rebase --abort'
 alias gp='git pull'
+alias gpauto='watch -n 5 git pull --ff-only'
 alias gP='git push'
 alias gPf='git push --force-with-lease'
 
