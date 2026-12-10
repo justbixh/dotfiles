@@ -13,6 +13,7 @@
 
 *Same terminal. Every machine. Zero setup.*
 
+<img src="assets/demo-hero.webp" width="900" alt="Cloning the repo, stowing every package into a fresh $HOME, then the starship prompt and Neovim">
 
 ![Shell](https://img.shields.io/badge/shell-bash%20%7C%20zsh-1a1a2e?style=flat-square&logo=gnubash&logoColor=white)
 ![Stow](https://img.shields.io/badge/managed%20by-GNU%20Stow-4a9eff?style=flat-square)
@@ -57,10 +58,28 @@ The full list is in `macos/Brewfile`.
 <br>
 
 
-![](assets/ss01.png)
-![](assets/ss02.png)
-![](assets/ss03.png)
-![](assets/ss04.png)
+## See it in action
+
+### Shell
+![Syntax highlighting, autosuggestions, atuin history, zoxide and zsh-vi-mode](assets/demo-shell.webp)
+
+### Git in the prompt
+![A new branch, modified and untracked files in the starship prompt, then Ctrl+O opens a file in Neovim](assets/demo-git.webp)
+
+### fzf everywhere
+![Ctrl+P finds files anywhere while Ctrl+\ cycles the preview, Ctrl+O finds files here, Alt+C jumps into a folder, Ctrl+T inserts a path, and ** with Tab completes files or processes to kill](assets/demo-fzf.webp)
+
+### tmux
+![Split with a file tree, pane hopping, floating scratch shell running a server, lazygit popup, Alt+n windows and sessionx](assets/demo-tmux.webp)
+
+### Neovim and yazi
+![Lazy plugin update, Ctrl+P into buffers, explorer, project grep, and yazi with image previews and rename](assets/demo-nvim.webp)
+
+### Markdown: edit in Neovim, preview with glow
+![A note edited in Neovim on the left while glow renders it on the right, then glow finds and opens a markdown file in the repo](assets/demo-markdown.webp)
+
+### Agents: herdr and Claude Code
+![Claude Code edits a file inside herdr while another pane runs a command, then lazygit reviews the change](assets/demo-agents.webp)
 
 
 ## Quick Start

@@ -1,0 +1,4 @@
+# recordings, timing and frames (the encoded clips go to assets/)
+raw/
+winbounds
+__pycache__/

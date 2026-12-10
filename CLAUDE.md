@@ -37,6 +37,7 @@ tmux source-file ~/.config/tmux/tmux.conf        # reload tmux (or prefix + r)
 - **Theme**: the `colors` table in `wezterm.lua` / `wezterm.win.lua` is the palette. zsh, starship and bat (`BAT_THEME="ansi"`) only use ANSI colors, so they follow it. tmux stays Catppuccin Mocha because the status bar pills use its `@thm_*` colors.
 - **Nerd Font** is required for tmux/starship/wezterm glyphs. When editing files with private-use-area icons, write them with escapes (e.g. Python `"\U000f0079"`), since they are invisible in many editors and easy to lose. Install steps (macOS, Linux, Windows) are in `README.md` step 3.
 - **git**: `git/.config/git/config` uses `includeIf "gitdir:..."` to load per-directory identities from untracked `~/.gitconfig.work` (see its README).
+- **demo clips**: `assets/demo-*.webp` (embedded in `README.md`) are real WezTerm recordings made by the scripts in `more/demo/`, which run each take in a throwaway sandbox under `/private/tmp/dotfiles-demo`. `assets/CONTEXT.md` lists what every clip shows and the decisions behind them; read it before changing or re-recording a clip.
 - READMEs in `tmux/.config/tmux/`, `nvim/.config/nvim/` and `git/.config/git/` document keybindings and per-package dependencies not covered by Stow; the top-level `README.md` "Offerings" table lists the shell-level keys. Update the relevant README when a keybinding changes.
 
 ## Conventions
