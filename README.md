@@ -82,12 +82,6 @@ The full list is in `macos/Brewfile`.
 ![Claude Code edits a file inside herdr while another pane runs a command, then lazygit reviews the change](assets/demo-agents.webp)
 
 
-![](assets/ss01.png)
-![](assets/ss02.png)
-![](assets/ss03.png)
-![](assets/ss04.png)
-
-
 ## Quick Start
 
 ### 1. Clone
