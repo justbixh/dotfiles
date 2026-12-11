@@ -22,7 +22,7 @@ stow --simulate <pkg>                            # dry run
 stow --delete <pkg>                              # unlink
 bash more/check.sh                               # report which required tools are installed
 brew bundle --file=macos/Brewfile                # macOS tool install
-tmux source-file ~/.config/tmux/tmux.conf        # reload tmux (or prefix + r)
+tmux source-file ~/.config/tmux/tmux.conf        # reload tmux (or prefix + R)
 ```
 
 ## Architecture notes

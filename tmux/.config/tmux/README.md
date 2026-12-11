@@ -1,7 +1,7 @@
 ## Features
 
    - Supports scratch shell popups, lazygit popups for quick commits without leaving current screen, Better session switcher, session persistence so sessions survive machine restarts, ssh split support, and much more 
-   - Multiple themes are present. Uncomment to use one and, reload config (Prefix r) to apply
+   - Multiple themes are present. Uncomment to use one and, reload config (Prefix R) to apply
    - Uses the machine clipboard instead of tmux internal keyboard. :If shared keyboard not working, verify by checking Remote/SSH (headless VMs): confirm Neovim's `unnamedplus` + OSC 52 provider is also set up (see `nvim/` package) so yank reaches the local clipboard through nested tmux/SSH.
 
 
@@ -12,8 +12,10 @@
    - `prefix + v` → split vertically (SSH-aware split)
    - `prefix + -` → split horizontally (SSH-aware split)
    - `prefix + h/j/k/l` → move between panes (also Ctrl+h/j/k/l works, including across Neovim splits)
+   - `prefix + H/J/K/L` → swap panes
+   - `prefix + r` → resize mode (h/j/k/l resize, Esc exits)
    - `prefix + Space` → cycle layouts 
-   - `prefix + r` → reload config in place
+   - `prefix + R` → reload config in place
    - `prefix + s` → sessionx fzf session switcher
    - `prefix + \`` → scratch popop with (requires floax. supports without pligin with less features)
    - `prefix + g` → lazygit popup (requires `lazygit` installed separately)

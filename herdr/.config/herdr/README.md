@@ -22,5 +22,4 @@
 ## Differences from tmux
 
    - Ctrl+h/j/k/l is grabbed by herdr everywhere, so Neovim's own split navigation and the shell's Backspace/Enter/clear-screen on those keys stop working inside herdr. Drop the `ctrl+` entries from `focus_pane_*` in `config.toml` to get them back.
-   - `prefix + H/J/K/L` swaps panes here, while tmux resizes them; `prefix + r` enters resize mode here, while tmux reloads the config.
    - No equivalent of `prefix + Space` (cycle layouts).
