@@ -34,6 +34,9 @@ rex.bind("alt+8", "client.tab.goto", { index = 8 })
 rex.bind("alt+9", "client.tab.goto", { index = 9 })
 rex.bind("ctrl+b>shift+r", "client.config.reload")
 rex.bind("ctrl+b>s", "session.switch")
+rex.bind("ctrl+b>[", "pane.copy_mode.enter")
+rex.bind("ctrl+b>z", "pane.zoom")
+rex.bind("ctrl+b>,", "client.tab.rename")
 
 -- prefix + g: lazygit in an 80% floating layer, started in the focused pane's directory
 rex.action{
