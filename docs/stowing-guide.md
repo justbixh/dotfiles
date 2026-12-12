@@ -20,7 +20,7 @@ cd ~/dotfiles && stow --simulate zsh
 ## Common issues
 
 **Wrong target directory**
-If symlinks land in the wrong place, check `.stowrc` — the `--target` must be `$HOME`.
+Stow links into the parent of the repo, so the repo must be cloned to `~/dotfiles`. From anywhere else, pass `--target=$HOME`.
 
 **Symlink but file not loading**
 The symlink exists but the shell isn't sourcing it.
