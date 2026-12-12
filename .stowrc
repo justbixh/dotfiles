@@ -1,6 +1,5 @@
-# ~/.dotfiles/.stowrc
-
---target=~
---verbose=1
---ignore=more
---ignore=readme.md
+# ~/dotfiles/.stowrc
+# link files one by one, so apps writing into ~/.config/<tool> never write into the repo
+--no-folding
+# plugin checkouts are downloaded at runtime (TPM, plugins.zsh), not stowed
+--ignore=\.config/(tmux|zsh)/plugins
