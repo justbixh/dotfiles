@@ -4,11 +4,32 @@ set -uo pipefail
 
 cur=$(rex whoami --json 2>/dev/null | jq -r '.session_id // empty')
 
+# Git branch of the directory the session's focused pane is in.
+branch_of() {
+    local blk dir
+    # the tiled pane's block: when the picker is open, the focused block is the picker itself
+    blk=$(rex session inspect "$1" --json 2>/dev/null |
+        jq -r '. as $s | .windows[] | select(.window_id == $s.active_window_id) |
+            .focused_block_id as $f | (.layers[0].blocks | map(.block_id)) as $t |
+            (if $f != null and ($t | index($f)) != null then $f else $t[0] end) // empty')
+    [[ -n $blk ]] || return 0
+    dir=$(rex api call -s "$1" com.superlogical.terminal.process "{\"block_id\":\"$blk\",\"args\":{}}" 2>/dev/null |
+        jq -r '.foreground.cwd // .ancestors[0].cwd // empty')
+    [[ -d $dir ]] && git -C "$dir" branch --show-current 2>/dev/null
+}
+
+# id <tab> padded name <tab> branch, sorted a-z.
 list() {
-    rex ls --json | jq -r --arg cur "$cur" '
+    local ids=() names=() id name w=0 i b
+    while IFS=$'\t' read -r id name; do
+        ids+=("$id"); names+=("$name"); (( ${#name} > w )) && w=${#name}
+    done < <(rex ls --json | jq -r '
         .sessions | sort_by((.label // .session_id) | ascii_downcase) | .[] |
-        .session_id + "\t" + ((.label // .session_id) | gsub("[\t\n]"; " ")) +
-        (if .session_id == $cur then "  (current)" else "" end)'
+        .session_id + "\t" + ((.label // .session_id) | gsub("[\t\n]"; " "))')
+    for (( i = 0; i < ${#ids[@]}; i++ )); do
+        b=$(branch_of "${ids[i]}")
+        printf '%s\t%-*s\t%s\n' "${ids[i]}" "$((w + 3))" "${names[i]}" "${b:+$(printf '\033[34m\xee\x9c\xa5 %s\033[0m' "$b")}"
+    done
 }
 
 pause() { printf '\n%s\n\nPress any key to close.' "$*" >&2; IFS= read -r -s -n 1 </dev/tty; exit 1; }
@@ -38,9 +59,9 @@ esac
 
 self=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
 printf -v q '%q' "$self"
-out=$(list | fzf --delimiter=$'\t' --with-nth=2.. --no-multi --exact --print-query \
-    --layout=reverse --prompt='Sessions > ' \
-    --header='Enter open/new | ctrl-r rename | alt-bs delete' \
+# Minimal: names, branches and a prompt; no header, counter or border.
+out=$(list | fzf --ansi --delimiter=$'\t' --with-nth=2.. --nth=1 --tabstop=1 --no-multi --exact --print-query \
+    --prompt='❯ ' --pointer='▶' --info=hidden --no-separator --layout=reverse --color='pointer:9,prompt:2' \
     --bind "ctrl-r:execute($q rename {1})+reload($q list)" \
     --bind "alt-bspace:execute($q kill {1})+reload($q list)")
 status=$?
