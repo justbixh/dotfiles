@@ -33,13 +33,7 @@ rex.bind("alt+7", "client.tab.goto", { index = 7 })
 rex.bind("alt+8", "client.tab.goto", { index = 8 })
 rex.bind("alt+9", "client.tab.goto", { index = 9 })
 rex.bind("ctrl+b>shift+r", "client.config.reload")
--- session picker: vendored from github.com/omerxx/rexessions
-local ok, rexessions = pcall(dofile, os.getenv("HOME") .. "/.config/rex/plugins/rexessions/init.lua")
-if ok then
-  rexessions.setup({ key = "ctrl+b>s" })
-else
-  rex.bind("ctrl+b>s", "session.switch")
-end
+rex.bind("ctrl+b>s", "sessions")
 rex.bind("ctrl+b>[", "pane.copy_mode.enter")
 rex.bind("ctrl+b>z", "pane.zoom")
 rex.bind("ctrl+b>,", "client.tab.rename")
@@ -112,3 +106,24 @@ rex.action{
   end,
 }
 rex.bind("ctrl+b>`", "scratch")
+
+-- prefix + s: session picker in an 80% floating layer (switching needs Remote Control on in Rex Settings)
+rex.action{
+  name  = "sessions",
+  title = "Switch Session",
+  run   = function()
+    local _, err = rex.session.new_layer{
+      bounds = { 0.1, 0.1, 0.8, 0.8 },
+      focus  = true,
+      layout = rex.layout.block{
+        flavor  = "com.superlogical.terminal.shell",
+        label   = "sessions",
+        options = {
+          command = { "/bin/bash", os.getenv("HOME") .. "/.config/rex/bin/rex-sessions" },
+          exit    = { on_completion = true },
+        },
+      },
+    }
+    if err ~= nil then error(err, 0) end
+  end,
+}
