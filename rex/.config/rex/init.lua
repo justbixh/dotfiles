@@ -33,7 +33,13 @@ rex.bind("alt+7", "client.tab.goto", { index = 7 })
 rex.bind("alt+8", "client.tab.goto", { index = 8 })
 rex.bind("alt+9", "client.tab.goto", { index = 9 })
 rex.bind("ctrl+b>shift+r", "client.config.reload")
-rex.bind("ctrl+b>s", "session.switch")
+-- session picker: vendored from github.com/omerxx/rexessions
+local ok, rexessions = pcall(dofile, os.getenv("HOME") .. "/.config/rex/plugins/rexessions/init.lua")
+if ok then
+  rexessions.setup({ key = "ctrl+b>s" })
+else
+  rex.bind("ctrl+b>s", "session.switch")
+end
 rex.bind("ctrl+b>[", "pane.copy_mode.enter")
 rex.bind("ctrl+b>z", "pane.zoom")
 rex.bind("ctrl+b>,", "client.tab.rename")
