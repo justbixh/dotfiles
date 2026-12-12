@@ -1,0 +1,105 @@
+-- Migrated from tmux.
+
+-- prefix + r enters resize mode: h/j/k/l resize, Esc/Enter exits
+rex.mode("resize", { exclusive = true })
+rex.bind("ctrl+b>r", "client.mode.enter", { name = "resize" })
+rex.bind("resize/h", "pane.resize", { amount = 5, direction = "left" })
+rex.bind("resize/j", "pane.resize", { amount = 5, direction = "down" })
+rex.bind("resize/k", "pane.resize", { amount = 5, direction = "up" })
+rex.bind("resize/l", "pane.resize", { amount = 5, direction = "right" })
+rex.bind("resize/escape", "client.mode.exit")
+rex.bind("resize/enter", "client.mode.exit")
+
+-- tmux
+rex.bind("ctrl+b>ctrl+b", "pane.send_key", { key = "ctrl+b" })
+rex.bind("ctrl+b>v", "pane.split.right")
+rex.bind("ctrl+b>-", "pane.split.down")
+rex.bind("ctrl+b>c", "client.tab.new")
+rex.bind("ctrl+b>h", "pane.focus", { direction = "left" })
+rex.bind("ctrl+b>j", "pane.focus", { direction = "down" })
+rex.bind("ctrl+b>k", "pane.focus", { direction = "up" })
+rex.bind("ctrl+b>l", "pane.focus", { direction = "right" })
+rex.bind("ctrl+b>shift+h", "pane.move.left")
+rex.bind("ctrl+b>shift+j", "pane.move.down")
+rex.bind("ctrl+b>shift+k", "pane.move.up")
+rex.bind("ctrl+b>shift+l", "pane.move.right")
+rex.bind("alt+1", "client.tab.goto", { index = 1 })
+rex.bind("alt+2", "client.tab.goto", { index = 2 })
+rex.bind("alt+3", "client.tab.goto", { index = 3 })
+rex.bind("alt+4", "client.tab.goto", { index = 4 })
+rex.bind("alt+5", "client.tab.goto", { index = 5 })
+rex.bind("alt+6", "client.tab.goto", { index = 6 })
+rex.bind("alt+7", "client.tab.goto", { index = 7 })
+rex.bind("alt+8", "client.tab.goto", { index = 8 })
+rex.bind("alt+9", "client.tab.goto", { index = 9 })
+rex.bind("ctrl+b>shift+r", "client.config.reload")
+rex.bind("ctrl+b>s", "session.switch")
+
+-- prefix + g: lazygit in an 80% floating layer, started in the focused pane's directory
+rex.action{
+  name  = "lazygit",
+  title = "Open Lazygit",
+  run   = function(ctx)
+    local p = rex.call("com.superlogical.terminal.process", { session_id = ctx.session_id, block_id = ctx.block_id, args = {} })
+    local cwd = p and p.foreground and p.foreground.cwd
+    local _, err = rex.session.new_layer{
+      bounds = { 0.1, 0.1, 0.8, 0.8 },
+      focus  = true,
+      layout = rex.layout.block{
+        flavor  = "com.superlogical.terminal.shell",
+        options = { command = { "lazygit" }, cwd = cwd },
+      },
+    }
+    if err ~= nil then error(err, 0) end
+  end,
+}
+rex.bind("ctrl+b>g", "lazygit")
+
+-- prefix + `: scratch shell, 70% x 60% floating layer; creates, minimizes or restores it like floax
+rex.action{
+  name  = "scratch",
+  title = "Toggle Scratch Shell",
+  run   = function(ctx)
+    local view, verr = rex.session.view{}
+    if verr ~= nil then error(verr, 0) end
+    local win, layer
+    for _, w in ipairs(view.windows) do
+      for _, l in ipairs(w.layers) do
+        for _, b in ipairs(l.blocks) do
+          if b.block_id == ctx.block_id then win = w end
+          if l.kind == "floating" and b.label == "scratch" then layer = l end
+        end
+      end
+      if win then break end
+      layer = nil
+    end
+    if win == nil then return end
+    if layer == nil then
+      local p = rex.call("com.superlogical.terminal.process", { session_id = ctx.session_id, block_id = ctx.block_id, args = {} })
+      local _, err = rex.session.new_layer{
+        window_id = win.window_id,
+        bounds    = { 0.15, 0.2, 0.7, 0.6 },
+        focus     = true,
+        layout    = rex.layout.block{
+          flavor  = "com.superlogical.terminal.shell",
+          label   = "scratch",
+          options = { cwd = p and p.foreground and p.foreground.cwd },
+        },
+      }
+      if err ~= nil then error(err, 0) end
+      return
+    end
+    local focused = false
+    for _, b in ipairs(layer.blocks) do
+      if b.block_id == win.focused_block_id then focused = true end
+    end
+    local minimize = layer.state ~= "minimized" and focused
+    local _, err = rex.session.set_layer_state{
+      layer_id = layer.layer_id,
+      state    = minimize and "minimized" or "normal",
+      focus    = not minimize,
+    }
+    if err ~= nil then error(err, 0) end
+  end,
+}
+rex.bind("ctrl+b>`", "scratch")

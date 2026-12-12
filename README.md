@@ -129,10 +129,10 @@ On Windows (WezTerm + WSL), install it on Windows itself: download `Meslo.zip` f
 cd ~/dotfiles && stow zsh
 
 # stow all
-cd ~/dotfiles && stow fzf nvim starship tmux yazi wezterm git zsh claude herdr
+cd ~/dotfiles && stow fzf nvim starship tmux yazi wezterm git zsh claude herdr rex
 
 # restow (re-links everything, safe to re-run)
-cd ~/dotfiles && stow --restow fzf nvim starship tmux yazi wezterm git zsh claude herdr
+cd ~/dotfiles && stow --restow fzf nvim starship tmux yazi wezterm git zsh claude herdr rex
 
 # unstow (removes symlinks)
 cd ~/dotfiles && stow --delete zsh
@@ -214,6 +214,10 @@ dotfiles/
 │           ├── lazy-lock.json
 │           ├── lazyvim.json
 │           └── stylua.toml
+├── rex
+│   └── .config
+│       └── rex
+│           └── init.lua
 ├── starship
 │   └── .config
 │       └── starship
@@ -255,6 +259,7 @@ $HOME/
   .config/
     git/config
     herdr/config.toml
+    rex/init.lua
     nvim/
     fzf/fzf.zsh
     starship/starship.toml
