@@ -107,13 +107,13 @@ rex.action{
 }
 rex.bind("ctrl+b>`", "scratch")
 
--- prefix + s: session picker in an 80% floating layer (switching needs Remote Control on in Rex Settings)
+-- prefix + s: session picker in a small centered floating layer (switching needs Remote Control on in Rex Settings)
 rex.action{
   name  = "sessions",
   title = "Switch Session",
   run   = function()
     local _, err = rex.session.new_layer{
-      bounds = { 0.1, 0.1, 0.8, 0.8 },
+      bounds = { 0.3, 0.25, 0.4, 0.5 },
       focus  = true,
       layout = rex.layout.block{
         flavor  = "com.superlogical.terminal.shell",
