@@ -328,9 +328,9 @@ ltreealp() { eza --tree --group-directories-first --git-ignore --ignore-glob=".g
 
 # ── bat ───────────────────────────────────────────────────────────
 export BAT_THEME="ansi"                        # use the terminal's colors (also in fzf previews)
-alias cat='bat'
+alias bat='bat --plain'
+alias cat='bat --plain'
 alias catn='bat --style=numbers'
-alias batp='bat --plain'
 
 # ── ripgrep ───────────────────────────────────────────────────────
 alias rgi='rg -i'
