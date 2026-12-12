@@ -86,7 +86,8 @@ rex.action{
         layout    = rex.layout.block{
           flavor  = "com.superlogical.terminal.shell",
           label   = "scratch",
-          options = { cwd = p and p.foreground and p.foreground.cwd },
+          -- interactive, non-login zsh: no "Last login" line and no .zlogin logo
+          options = { command = { "/bin/zsh", "-i" }, cwd = p and p.foreground and p.foreground.cwd },
         },
       }
       if err ~= nil then error(err, 0) end
