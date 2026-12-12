@@ -21,22 +21,8 @@ if vim.fn.has("wsl") == 1 then
     },
     cache_enabled = true,
   }
-else
-  -- macOS / Linux: use Neovim's built-in OSC 52 clipboard (requires Neovim 0.10+)
-  -- Works inside tmux as long as: set -g allow-passthrough on (already set)
-  -- No external tools (pbcopy, xclip, wl-copy) needed.
-  local osc52 = require("vim.ui.clipboard.osc52")
-  vim.g.clipboard = {
-    name = "OSC 52",
-    copy = {
-      ["+"] = osc52.copy("+"),
-      ["*"] = osc52.copy("*"),
-    },
-    paste = {
-      ["+"] = osc52.paste("+"),
-      ["*"] = osc52.paste("*"),
-    },
-  }
 end
+-- macOS / Linux: no override. Neovim picks pbcopy/pbpaste (or xclip, wl-copy) locally and OSC 52 over SSH.
+-- A forced OSC 52 paste asks the terminal for its clipboard; Rex never answers, so `p` timed out.
 
 

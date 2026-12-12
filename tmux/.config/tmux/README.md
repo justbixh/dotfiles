@@ -2,7 +2,7 @@
 
    - Supports scratch shell popups, lazygit popups for quick commits without leaving current screen, Better session switcher, session persistence so sessions survive machine restarts, ssh split support, and much more 
    - Multiple themes are present. Uncomment to use one and, reload config (Prefix R) to apply
-   - Uses the machine clipboard instead of tmux internal keyboard. :If shared keyboard not working, verify by checking Remote/SSH (headless VMs): confirm Neovim's `unnamedplus` + OSC 52 provider is also set up (see `nvim/` package) so yank reaches the local clipboard through nested tmux/SSH.
+   - Uses the machine clipboard instead of tmux internal keyboard. :If shared keyboard not working, verify by checking Remote/SSH (headless VMs): confirm Neovim picked its OSC 52 provider (automatic over SSH; check with `:checkhealth provider`) so yank reaches the local clipboard through nested tmux/SSH.
 
 
 ## Keybindings
