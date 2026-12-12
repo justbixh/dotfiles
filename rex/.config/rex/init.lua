@@ -19,6 +19,27 @@ rex.bind("ctrl+b>h", "pane.focus", { direction = "left" })
 rex.bind("ctrl+b>j", "pane.focus", { direction = "down" })
 rex.bind("ctrl+b>k", "pane.focus", { direction = "up" })
 rex.bind("ctrl+b>l", "pane.focus", { direction = "right" })
+
+-- Ctrl+h/j/k/l moves between panes, but passes the key to (n)vim so its own splits still work (like vim-tmux-navigator)
+rex.action{
+  name  = "navigate",
+  title = "Move to Pane or Vim Split",
+  args  = { direction = "string" },
+  run   = function(ctx, args)
+    local keys = { left = "ctrl+h", down = "ctrl+j", up = "ctrl+k", right = "ctrl+l" }
+    local p = rex.call("com.superlogical.terminal.process", { session_id = ctx.session_id, block_id = ctx.block_id, args = {} })
+    local name = p and p.foreground and p.foreground.name or ""
+    if name == "vim" or name == "nvim" then
+      rex.client.queue("pane.send_key", { key = keys[args.direction] })
+    else
+      rex.client.queue("pane.focus", { direction = args.direction })
+    end
+  end,
+}
+rex.bind("ctrl+h", "navigate", { direction = "left" })
+rex.bind("ctrl+j", "navigate", { direction = "down" })
+rex.bind("ctrl+k", "navigate", { direction = "up" })
+rex.bind("ctrl+l", "navigate", { direction = "right" })
 rex.bind("ctrl+b>shift+h", "pane.move.left")
 rex.bind("ctrl+b>shift+j", "pane.move.down")
 rex.bind("ctrl+b>shift+k", "pane.move.up")
