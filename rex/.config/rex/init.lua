@@ -31,7 +31,17 @@ rex.action{
     local keys = { left = "ctrl+h", down = "ctrl+j", up = "ctrl+k", right = "ctrl+l" }
     local p = rex.call("com.superlogical.terminal.process", { session_id = ctx.session_id, block_id = ctx.block_id, args = {} })
     local name = p and p.foreground and p.foreground.name or ""
-    if name == "vim" or name == "nvim" then
+    local pass = name == "vim" or name == "nvim"
+    -- floating layers are tmux popups: the key belongs to the program (the session picker's fzf shows up as bash)
+    local view = not pass and rex.session.view{}
+    for _, w in ipairs(view and view.windows or {}) do
+      for _, l in ipairs(w.layers) do
+        for _, b in ipairs(l.blocks) do
+          if l.kind == "floating" and b.block_id == ctx.block_id then pass = true end
+        end
+      end
+    end
+    if pass then
       rex.client.queue("pane.send_key", { key = keys[args.direction] })
     else
       rex.client.queue("pane.focus", { direction = args.direction })
