@@ -1,6 +1,6 @@
 # tmux is the reference keymap; herdr and Rex mirror it
 
-The same muscle memory has to work in tmux, herdr and Rex, so `tmux.conf` is the source of truth and `herdr/.config/herdr/config.toml` and `rex/.config/rex/init.lua` copy its bindings (`ctrl+b` prefix, `h/j/k/l` focus, `H/J/K/L` swap, `r` resize mode, `R` reload, `s` sessions, `g` lazygit, `` ` `` scratch, `Alt+1..9`). A key change in one is made in the others. Where a tool cannot match, the gap is written down (herdr README "Differences from tmux", `more/config-notes.md`) rather than picking a different key.
+The same muscle memory has to work in tmux, herdr and Rex, so `tmux.conf` is the source of truth and `herdr/.config/herdr/config.toml` and `rex/.config/rex/init.lua` copy its bindings (`ctrl+b` prefix, `h/j/k/l` focus, `H/J/K/L` swap, `r` resize mode, `R` reload, `s` sessions, `g` lazygit, `` ` `` scratch, `Alt+1..9`). A key change in one is made in the others. Where a tool cannot match, the gap is written down (herdr README "Differences from tmux") rather than picking a different key.
 
 ## Consequences
 
