@@ -331,6 +331,7 @@ export BAT_THEME="ansi"                        # use the terminal's colors (also
 alias bat='bat --plain'
 alias cat='bat --plain'
 alias catn='bat --style=numbers'
+alias glow='glow -w 110 -p'
 
 # ── ripgrep ───────────────────────────────────────────────────────
 alias rgi='rg -i'
