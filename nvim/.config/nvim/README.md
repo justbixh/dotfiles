@@ -28,6 +28,8 @@ This README covers the custom setup. To see everything that is active, ask Neovi
 
 Full list of LazyVim defaults: https://www.lazyvim.org/keymaps
 
+Jumps, marks and position toggles: [NAVIGATION.md](NAVIGATION.md)
+
 ---
 
 ## 🎯 Keyboard Shortcuts (Cheatsheet)
