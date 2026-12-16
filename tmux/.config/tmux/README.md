@@ -19,6 +19,7 @@
    - `prefix + s` → sessionx fzf session switcher
    - `prefix + \`` → scratch popop with (requires floax. supports without pligin with less features)
    - `prefix + g` → lazygit popup (requires `lazygit` installed separately)
+   - `Alt+b` → toggle glow markdown browser popup (requires `glow` installed separately)
 
    Remote working-directory preservation requires an OSC 7 prompt or a `PS1` the plugin can parse.
 
@@ -58,6 +59,7 @@ These aren't dotfiles-managed and need manual install per machine:
 |---|---|---|
 | `tpm` + plugins | plugin manager | step 3–4 above |
 | `lazygit` | `prefix + g` popup | `brew install lazygit` / `dnf`/`apt` per distro, or gh release binary |
+| `glow` | `Alt+b` popup | `brew install glow` / `dnf`/`apt` per distro, or gh release binary |
 | `fzf` | sessionx picker backend | see `fzf/` stow package |
 
 
