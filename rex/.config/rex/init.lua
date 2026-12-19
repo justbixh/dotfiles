@@ -22,17 +22,22 @@ rex.bind("ctrl+b>j", "pane.focus", { direction = "down" })
 rex.bind("ctrl+b>k", "pane.focus", { direction = "up" })
 rex.bind("ctrl+b>l", "pane.focus", { direction = "right" })
 
--- Ctrl+h/j/k/l moves between panes, but passes the key to (n)vim so its own splits still work (like vim-tmux-navigator)
+-- Ctrl+h/j/k/l moves between panes, but passes the key to (n)vim, fzf and atuin (like vim-tmux-navigator)
 rex.action{
   name  = "navigate",
   title = "Move to Pane or Vim Split",
   args  = { direction = "string" },
+  repeats = true,
   run   = function(ctx, args)
     local keys = { left = "ctrl+h", down = "ctrl+j", up = "ctrl+k", right = "ctrl+l" }
     local p = rex.call("com.superlogical.terminal.process", { session_id = ctx.session_id, block_id = ctx.block_id, args = {} })
-    local name = p and p.foreground and p.foreground.name or ""
-    local pass = name == "vim" or name == "nvim"
-    -- floating layers are tmux popups: the key belongs to the program (the session picker's fzf shows up as bash)
+    local pass = false
+    -- vim-tmux-navigator's own check and pattern (@vim_navigator_pattern in tmux.conf): any vim, fzf or atuin process on the pane's tty (Rex's foreground misses fzf run from a shell function or script)
+    if p and p.child then
+      pass = rex.exec{ "sh", "-c", [[ps -o state= -o comm= -t "$(ps -o tty= -p "$1")" | grep -iqE '^[^TXZ ]+ +(\S+/)?g?\.?(view|l?n?vim?x?|fzf|atuin)(diff)?(-wrapped)?$']],
+        "sh", string.format("%d", p.child.pid) }.ok
+    end
+    -- floating layers are tmux popups: the key belongs to the program (lazygit, the scratch shell)
     local view = not pass and rex.session.view{}
     for _, w in ipairs(view and view.windows or {}) do
       for _, l in ipairs(w.layers) do
