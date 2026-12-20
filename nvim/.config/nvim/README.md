@@ -24,13 +24,11 @@ This README covers the custom setup. To see everything that is active, ask Neovi
 | `<leader> ?` | **Buffer Keymaps** | Keymaps for the current buffer only |
 | `?` | **Window Help** | Inside the explorer or a picker, shows that window's keys |
 | `:Lazy` | **Plugins** | Installed plugins; `Enter` on one shows its details |
-| `:LazyExtras` | **Extras** | Optional feature packs (languages, AI, etc.); only `lang.java` is enabled |
+| `:LazyExtras` | **Extras** | Optional feature packs (languages, AI, etc.); none enabled yet |
 
 Full list of LazyVim defaults: https://www.lazyvim.org/keymaps
 
 Jumps, marks and position toggles: [NAVIGATION.md](NAVIGATION.md)
-
-Java keys and jdtls setup: [JAVA.md](JAVA.md)
 
 ---
 
@@ -101,9 +99,6 @@ If you are new to the LazyVim ecosystem, here are the most important daily-use c
 *   `gI` — Jump to implementation.
 *   `<leader> ca` — Show available LSP Code Actions (imports, quick-fixes).
 *   `<leader> cr` — Rename symbol under the cursor workspace-wide.
-
-### ☕ Java (jdtls)
-The `lang.java` extra (nvim-jdtls) gives the LSP keys above in Java files, plus `<leader> co` (organize imports) and `<leader> cx` (extract variable / constant / method). jdtls is installed by hand on each machine: keys and setup steps (macOS, WSL/Linux) are in [JAVA.md](JAVA.md).
 
 ### 🪟 Window & Buffer Management
 *   `<leader> wd` — Close current window.
