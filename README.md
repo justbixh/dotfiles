@@ -181,6 +181,8 @@ Opus 5.5 · ctx 84k · 5h 6% · 7d 1% · cache 21:17
 
 The second line is Claude Code's own mode indicator. The script is wired up via `statusLine` in the untracked `~/.claude/settings.json`.
 
+To install only the status line on another machine (with or without a Nerd Font), paste the prompt in [`docs/claude-statusline-prompt.md`](docs/claude-statusline-prompt.md) into Claude Code there.
+
 
 ## Repository layout
 

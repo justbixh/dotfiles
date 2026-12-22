@@ -9,7 +9,7 @@ A personal dotfiles repo managed with GNU Stow, used on macOS and WSL (the Ubunt
 ## Layout and stow model
 
 - Every top-level directory (`zsh`, `tmux`, `nvim`, `wezterm`, `yazi`, `starship`, `fzf`, `git`, `claude`, `herdr`, `rex`) is an independent Stow package whose internal tree mirrors `$HOME`. E.g. `tmux/.config/tmux/tmux.conf` becomes `~/.config/tmux/tmux.conf`. New config files must be placed at the mirrored path inside the right package.
-- `.stowrc` sets `--no-folding` (every file is linked on its own, so apps writing into `~/.config/<tool>` never write into the repo) and ignores the tmux/zsh `plugins/` checkouts. Run stow from `~/dotfiles`: Stow targets its parent (`$HOME`). A new file in a package needs a restow to be linked. `macos/` (`Brewfile`, `macos-defaults.sh`) and `docs/` (ADRs, stowing guide, notes on removed features) are not stow packages and are not in the documented stow list.
+- `.stowrc` sets `--no-folding` (every file is linked on its own, so apps writing into `~/.config/<tool>` never write into the repo) and ignores the tmux/zsh `plugins/` checkouts. Run stow from `~/dotfiles`: Stow targets its parent (`$HOME`). A new file in a package needs a restow to be linked. `macos/` (`Brewfile`, `macos-defaults.sh`) and `docs/` (ADRs, stowing guide, notes on removed features, a paste-in prompt that installs the status line elsewhere) are not stow packages and are not in the documented stow list.
 - Because files are symlinked, editing the repo file edits the live config.
 - Machine-specific settings go in untracked files (e.g. `~/.local.zshrc`). Plugin checkouts live in `~/.config/zsh/plugins/` and `~/.config/tmux/plugins/`, outside the repo (ignored in `.stowrc`; the matching `.gitignore` entries are a safety net).
 
