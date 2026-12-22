@@ -18,13 +18,13 @@ branch_of() {
     [[ -d $dir ]] && git -C "$dir" branch --show-current 2>/dev/null
 }
 
-# id <tab> padded name <tab> branch, sorted a-z.
+# id <tab> padded name <tab> branch, previous session first, then a-z.
 list() {
     local ids=() names=() id name w=0 i b
     while IFS=$'\t' read -r id name; do
         ids+=("$id"); names+=("$name"); (( ${#name} > w )) && w=${#name}
-    done < <(rex ls --json | jq -r '
-        .sessions | sort_by((.label // .session_id) | ascii_downcase) | .[] |
+    done < <(rex ls --json | jq -r --arg prev "${prev:-}" '
+        .sessions | sort_by([.session_id != $prev, ((.label // .session_id) | ascii_downcase)]) | .[] |
         .session_id + "\t" + ((.label // .session_id) | gsub("[\t\n]"; " "))')
     for (( i = 0; i < ${#ids[@]}; i++ )); do
         b=$(branch_of "${ids[i]}")
@@ -58,6 +58,13 @@ kill)
     rex kill "$2"
     exit ;;
 esac
+
+# Previous session: the one the picker last opened in, if that is not this one.
+state=${TMPDIR:-/tmp}/rex-sessions-last
+{ read -r was; read -r prev; } 2>/dev/null < "$state"
+[[ -n ${was:-} && $was != "$cur" ]] && prev=$was
+printf '%s\n%s\n' "$cur" "${prev:-}" > "$state"
+export prev
 
 self=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
 printf -v q '%q' "$self"
