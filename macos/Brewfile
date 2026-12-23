@@ -39,6 +39,7 @@ brew "fzf" # fzf-git requires manual install
 brew "tmux"
 brew "herdr"
 brew "nvim"
+brew "jdtls" # Java LSP for nvim (pulls openjdk); Mason's jdtls link is dead, see docs/nvim-java.md
 brew "bat"
 brew "fd"
 brew "ripgrep"
