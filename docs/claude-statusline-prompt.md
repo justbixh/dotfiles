@@ -4,7 +4,7 @@ Paste this into Claude Code on the machine that should get the status line:
 
 ```text
 Install this Claude Code status line for me. Don't ask me anything: choose sensible defaults and tell me at the end.
-https://raw.githubusercontent.com/justbixh/dotfiles/main/claude/.claude/statusline-two-line.sh
+https://raw.githubusercontent.com/justbixh/dotfiles/main/claude/.claude/statusline-twoline.sh
 
 1. If jq is missing, install it with this machine's package manager.
 2. Download the script to ~/.claude/statusline.sh.
@@ -18,7 +18,7 @@ https://raw.githubusercontent.com/justbixh/dotfiles/main/claude/.claude/statusli
    whether you kept the Nerd Font icons, and any statusLine setting you replaced.
 ```
 
-For everything on one line, use `statusline-compact.sh` in the link instead.
+For everything on one line, use `statusline-oneline.sh` in the link instead.
 
 ## Expected output
 

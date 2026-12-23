@@ -162,7 +162,7 @@ chsh -s "$(which zsh)"
 
 ## Claude Code status line
 
-`claude/.claude/statusline-two-line.sh` mirrors the starship prompt and adds session info; `statusline-compact.sh` is the same on one line. Point `statusLine.command` in `~/.claude/settings.json` at either:
+`claude/.claude/statusline-twoline.sh` mirrors the starship prompt and adds session info; `statusline-oneline.sh` is the same on one line. Point `statusLine.command` in `~/.claude/settings.json` at either:
 
 ```
 dotfiles  main  4  1
@@ -190,8 +190,8 @@ To install only the status line on another machine (with or without a Nerd Font)
 dotfiles/
 ├── claude
 │   └── .claude
-│       ├── statusline-compact.sh
-│       └── statusline-two-line.sh
+│       ├── statusline-oneline.sh
+│       └── statusline-twoline.sh
 ├── fzf
 │   └── .config/fzf
 │       ├── bin
@@ -257,8 +257,8 @@ dotfiles/
 $HOME/
   .zshrc
   .local.zshrc  # .gitignore'd
-  .claude/statusline-two-line.sh
-  .claude/statusline-compact.sh
+  .claude/statusline-twoline.sh
+  .claude/statusline-oneline.sh
   .config/
     git/config
     herdr/config.toml
