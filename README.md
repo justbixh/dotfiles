@@ -162,11 +162,11 @@ chsh -s "$(which zsh)"
 
 ## Claude Code status line
 
-`claude/.claude/statusline-two-line.sh` mirrors the starship prompt and adds session info; `statusline-compact.sh` is the same on one line; `statusline-three-line.sh` replaces the usage percentages with a third line of limit bars. Point `statusLine.command` in `~/.claude/settings.json` at any of them:
+`claude/.claude/statusline-two-line.sh` mirrors the starship prompt and adds session info; `statusline-compact.sh` is the same on one line. Point `statusLine.command` in `~/.claude/settings.json` at either:
 
 ```
 dotfiles  main  4  1
-Opus 5.5 · ctx 84k · 5h 6% · 7d 1% · cache 21:17
+Opus 5.5 · ctx 84k · 5h ▰▰▱│▱▱ 37% 2h10m · 7d ▰▰│▰▱▱ 61% 3d21h · cache 4m
   ⏵⏵ auto mode on (shift+tab to cycle)
 ```
 
@@ -175,9 +175,9 @@ Opus 5.5 · ctx 84k · 5h 6% · 7d 1% · cache 21:17
 |`dotfiles main ...`|directory, git branch and status (same glyphs as starship)|
 |`Opus 5.5`|current model|
 |`ctx 84k`|tokens in the context window|
-|`5h 6% · 7d 1%`|plan usage for the 5-hour and weekly limits|
-|`cache 21:17`|prompt cache is warm until then; `cache cold` once it expires|
-|`5h ▰▰▰▱│▱ 37% 2h10m ↻1:30p`|three-line only: limit usage bar (green, yellow over 50%, red over 80%), `│` marks how much of the window has passed, then time left and the reset time; `cache cold in 4m` replaces the cache clock time|
+|`5h ▰▰▱│▱▱ 37% 2h10m`|5-hour limit: usage bar (green, yellow over 50%, red over 80%), `│` marks how much of the window has passed, then the percentage and the time until it resets|
+|`7d ▰▰│▰▱▱ 61% 3d21h`|the same for the weekly limit|
+|`cache 4m`|time until the prompt cache goes cold; `cache cold` once it has|
 
 The second line is Claude Code's own mode indicator. The script is wired up via `statusLine` in the untracked `~/.claude/settings.json`.
 
@@ -191,7 +191,6 @@ dotfiles/
 ├── claude
 │   └── .claude
 │       ├── statusline-compact.sh
-│       ├── statusline-three-line.sh
 │       └── statusline-two-line.sh
 ├── fzf
 │   └── .config/fzf
@@ -260,7 +259,6 @@ $HOME/
   .local.zshrc  # .gitignore'd
   .claude/statusline-two-line.sh
   .claude/statusline-compact.sh
-  .claude/statusline-three-line.sh
   .config/
     git/config
     herdr/config.toml

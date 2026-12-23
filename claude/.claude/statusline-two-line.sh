@@ -1,11 +1,18 @@
 #!/bin/bash
-# Claude Code status line, two lines: dir and git branch/status (mirrors the starship prompt), then model and session stats
+# Claude Code status line, two lines: dir and git branch/status (mirrors the starship prompt), then model, plan limit bars and cache
 input=$(cat)
+# dur <secs>: 3d21h, 2h10m or 4m
+dur() { s=$1; [ "$s" -lt 0 ] && s=0
+  if [ "$s" -ge 86400 ]; then echo "$((s / 86400))d$((s % 86400 / 3600))h"
+  elif [ "$s" -ge 3600 ]; then echo "$((s / 3600))h$((s % 3600 / 60))m"
+  else echo "$(((s + 59) / 60))m"; fi; }
 cwd=$(echo "$input" | jq -r '.workspace.current_dir // .cwd')
 model=$(echo "$input" | jq -r '.model.display_name')
 used=$(echo "$input" | jq -r '.context_window.current_usage | if . then .input_tokens + .cache_creation_input_tokens + .cache_read_input_tokens else empty end')
 five=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty')
 week=$(echo "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty')
+five_reset=$(echo "$input" | jq -r '.rate_limits.five_hour.resets_at // empty')
+week_reset=$(echo "$input" | jq -r '.rate_limits.seven_day.resets_at // empty')
 cache_exp=$(echo "$input" | jq -r 'if .prompt_cache.warm then .prompt_cache.expires_at else empty end')
 
 dir="$cwd"
@@ -51,10 +58,28 @@ fi
 
 stats="$model"
 [ -n "$used" ] && stats="$stats · ctx $(awk -v n="$used" 'BEGIN { if (n >= 1e6) printf "%.1fM", n/1e6; else if (n >= 1e3) printf "%.0fk", n/1e3; else print n }')"
-[ -n "$five" ] && stats="$stats · 5h $(printf '%.0f' "$five")% · 7d $(printf '%.0f' "${week:-0}")%"
-# clock time, not a countdown: the bar only redraws on activity, so a countdown would go stale while idle
-if [ -n "$cache_exp" ] && [ "$cache_exp" -gt "$(date +%s)" ]; then
-  stats="$stats · cache $(date -r "$cache_exp" +%H:%M 2>/dev/null || date -d "@$cache_exp" +%H:%M)"
+now=$(date +%s)
+
+# limit <label> <used %> <resets_at> <window secs>: 5-cell usage bar, │ marks how much of the window has passed
+limit() {
+  pct=$(printf '%.0f' "$2")
+  if [ "$pct" -ge 80 ]; then c=31; elif [ "$pct" -ge 50 ]; then c=33; else c=32; fi
+  pos=-1
+  [ -n "$3" ] && pos=$(( (($4 - ($3 - now)) * 5 + $4 / 2) / $4 ))
+  bar=''
+  for i in 0 1 2 3 4; do
+    [ "$i" -eq "$pos" ] && bar="$bar\033[34m│"
+    if [ $((i * 20 + 10)) -lt "$pct" ]; then bar="$bar\033[${c}m▰"; else bar="$bar\033[90m▱"; fi
+  done
+  [ "$pos" -ge 5 ] && bar="$bar\033[34m│"
+  printf ' · \033[2m%s\033[0m %b\033[0m %s%%' "$1" "$bar" "$pct"
+  [ -n "$3" ] && printf ' \033[2m%s\033[0m' "$(dur $(($3 - now)))"
+}
+[ -n "$five" ] && stats="$stats$(limit 5h "$five" "$five_reset" 18000)"
+[ -n "$week" ] && stats="$stats$(limit 7d "$week" "$week_reset" 604800)"
+# countdown, not clock time: it only moves when the bar redraws on activity, so it goes stale while idle
+if [ -n "$cache_exp" ] && [ "$cache_exp" -gt "$now" ]; then
+  stats="$stats · cache $(dur $((cache_exp - now)))"
 elif echo "$input" | jq -e '.prompt_cache' >/dev/null; then
   stats="$stats · cache cold"
 fi

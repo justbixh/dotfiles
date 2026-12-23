@@ -4,7 +4,7 @@ Paste this into Claude Code on the machine that should get the status line:
 
 ```text
 Install this Claude Code status line for me:
-https://raw.githubusercontent.com/justbixh/dotfiles/main/claude/.claude/statusline-three-line.sh
+https://raw.githubusercontent.com/justbixh/dotfiles/main/claude/.claude/statusline-two-line.sh
 
 1. Make sure jq is installed; install it if not.
 2. Download the script to ~/.claude/statusline.sh.
