@@ -11,6 +11,7 @@ Your configuration lives in `~/.config/nvim/` and is structured as follows:
 - [`lua/config/keymaps.lua`](file:///Users/bishnu/dotfiles/nvim/.config/nvim/lua/config/keymaps.lua): Custom global keymaps (mouse yank release, `jj` escape).
 - [`lua/plugins/snacks.lua`](file:///Users/bishnu/dotfiles/nvim/.config/nvim/lua/plugins/snacks.lua): Configuration for Snacks.nvim (explorer, pickers, scratchpads, lazygit).
 - [`lua/plugins/tmux-navigator.lua`](file:///Users/bishnu/dotfiles/nvim/.config/nvim/lua/plugins/tmux-navigator.lua): vim-tmux-navigator (`Ctrl + h/j/k/l` across nvim splits and tmux panes).
+- [`lua/plugins/java.lua`](file:///Users/bishnu/dotfiles/nvim/.config/nvim/lua/plugins/java.lua): runs jdtls from Homebrew on Java 25+. Needs a one-time machine setup: [docs/nvim-java.md](../../../docs/nvim-java.md).
 
 ---
 
@@ -24,7 +25,7 @@ This README covers the custom setup. To see everything that is active, ask Neovi
 | `<leader> ?` | **Buffer Keymaps** | Keymaps for the current buffer only |
 | `?` | **Window Help** | Inside the explorer or a picker, shows that window's keys |
 | `:Lazy` | **Plugins** | Installed plugins; `Enter` on one shows its details |
-| `:LazyExtras` | **Extras** | Optional feature packs (languages, AI, etc.); none enabled yet |
+| `:LazyExtras` | **Extras** | Optional feature packs (languages, AI, etc.); enabled ones are in `lazyvim.json` |
 
 Full list of LazyVim defaults: https://www.lazyvim.org/keymaps
 
@@ -69,6 +70,18 @@ Inside the explorer (`Ctrl + n`):
 | `<leader> uz` | **Zen Mode** | Distraction-free view of the current buffer |
 
 Also enabled in `snacks.lua` with no extra keys: start dashboard, indent guides, notifications, image preview, and highlighting of other uses of the word under the cursor.
+
+### 🤖 Claude Code (`ai.claudecode` extra)
+Runs Claude Code in a split; it sees the current file, selection and diagnostics, and shows its edits as diffs.
+
+| Keybinding | Action | Description |
+| :--- | :--- | :--- |
+| `<leader> ac` | **Toggle Claude** | Open or close the Claude split |
+| `<leader> af` | **Focus Claude** | Move the cursor to the Claude split |
+| `<leader> ar` / `<leader> aC` | **Resume / Continue** | Pick a past session / continue the last one |
+| `<leader> ab` | **Add Buffer** | Add the current file to Claude's context |
+| `<leader> as` | **Send** | Visual mode: send the selection. In the explorer: add the file |
+| `<leader> aa` / `<leader> ad` | **Accept / Deny Diff** | Accept or reject Claude's proposed edit |
 
 ### ⌨️ Editing
 - `jj` — Exit insert mode (same as `Esc`).
