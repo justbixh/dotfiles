@@ -39,7 +39,7 @@ These override default search tools with high-speed Lua pickers:
 
 | Keybinding | Action | Description |
 | :--- | :--- | :--- |
-| `Ctrl + p` | **Find Files** | Fuzzy search files in the current workspace |
+| `Ctrl + p` | **Find Files** | Fuzzy search files in the current workspace (includes hidden files) |
 | `Ctrl + n` | **File Explorer** | Open/Toggle the sidebar file explorer (includes hidden files) |
 | `<leader> <leader>` | **Recent Files** | Search through recently opened files |
 | `<leader> fb` | **Buffers** | List active/open buffers |

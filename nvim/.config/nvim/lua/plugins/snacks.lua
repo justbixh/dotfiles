@@ -32,6 +32,10 @@ return {
           hidden = true,
           exclude = { ".git" },
         },
+        files = {
+          hidden = true,
+          exclude = { ".git" },
+        },
       },
     },
     explorer = { enabled = true },
